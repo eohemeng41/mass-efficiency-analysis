@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wood Fiber Mass Efficiency Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .text-vibrant-blue { color: #0284c7; }
+        .bg-vibrant-blue { background-color: #0284c7; }
+        .border-vibrant-blue { border-color: #0284c7; }
+        
+        .text-deep-ocean { color: #0f172a; }
+        .bg-deep-ocean { background-color: #0f172a; }
+        
+        .text-accent-orange { color: #f59e0b; }
+        .bg-accent-orange { background-color: #f59e0b; }
+
+    </style>
+    <!-- 
+        Palette Used: "Electric Ocean"
+        Primary: #0284c7 (Tailwind Sky 600)
+        Secondary: #0f172a (Tailwind Slate 900)
+        Accent: #f59e0b (Tailwind Amber 500)
+        
+        Narrative Plan Summary:
+        1. Intro: Define Mass Efficiency (M_FU).
+        2. The Big Picture: Scatter plot showing the inverse relationship between Density and Efficiency.
+        3. Category Breakdown: Explain Low vs Mid vs High density using cards.
+        4. Performance Comparison: Bar chart showing average mass needed per Low/Mid/High category.
+        5. New Comparison: Bar chart showing Loose Fill vs Rigid Board average mass.
+        6. Full Ranking: Horizontal bar chart showing all 19 products ranked by efficiency.
+        7. Conclusion: Summary of use cases.
+        
+        Visualization Choices:
+        1. Scatter Plot (Chart.js): Goal: Relationships. Density vs Mass.
+        2. Cards (HTML/CSS): Goal: Organize. Categorizes products.
+        3. Bar Chart (Chart.js): Goal: Compare. Low/Mid/High Averages.
+        4. Horizontal Bar Chart (Chart.js): Goal: Compare. Loose Fill vs Board Averages.
+        5. Horizontal Bar Chart (Chart.js): Goal: Rank. All products ranked.
+        
+        Constraints Check:
+        - NO SVG used.
+        - NO Mermaid JS used.
+        - Chart.js labels wrapped.
+        - Tooltip callbacks implemented.
+    -->
+</head>
+<body class="antialiased">
+
+    <header class="bg-deep-ocean text-white py-12 px-4 sm:px-6 lg:px-8 shadow-lg">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+                The Weight of Warmth
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto font-light">
+                Analyzing the Mass Efficiency of Wood Fiber Insulation Products
+            </p>
+            <div class="mt-8 flex justify-center space-x-8">
+                <div class="text-center">
+                    <span class="block text-4xl font-bold text-accent-orange">1.37 kg</span>
+                    <span class="text-sm text-gray-400">Most Efficient (M<sub>FU</sub>)</span>
+                </div>
+                <div class="text-center">
+                    <span class="block text-4xl font-bold text-gray-400">vs</span>
+                </div>
+                <div class="text-center">
+                    <span class="block text-4xl font-bold text-red-400">65.0 kg</span>
+                    <span class="text-sm text-gray-400">Least Efficient (M<sub>FU</sub>)</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+
+        <section class="mb-16">
+            <div class="bg-white rounded-lg shadow-md p-8 border-l-8 border-vibrant-blue">
+                <h2 class="text-2xl font-bold text-deep-ocean mb-4">Understanding Mass Efficiency</h2>
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    In sustainable construction, <strong>Mass Efficiency</strong> is a critical metric. It measures how much material mass (in kg) is required to achieve a specific Functional Unit (FU) of thermal resistance. A lower M<sub>FU</sub> means less raw material is needed to insulate a building effectively.
+                    <br><br>
+                    Our analysis of 19 wood fiber products reveals a strong correlation: <strong>lighter, lower-density products are significantly more efficient</strong> at trapping heat than their denser counterparts, which are often designed for structural or acoustic purposes rather than pure insulation.
+                </p>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-deep-ocean">Density vs. Efficiency Landscape</h2>
+                <p class="text-gray-600 mt-2 max-w-2xl mx-auto">
+                    Comparing product density (kg/m³) against the mass required for the functional unit. Notice the distinct clustering of product types.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                <div class="lg:col-span-2">
+                    <div class="card p-4">
+                        <div class="chart-container">
+                            <canvas id="scatterChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-blue-50 p-6 rounded-lg border border-blue-100">
+                        <h3 class="font-bold text-vibrant-blue text-lg mb-2">Key Insight</h3>
+                        <p class="text-sm text-gray-700">
+                            There is a dramatic penalty in mass efficiency as density increases. The <strong>Low Density</strong> cluster (bottom left) represents the "sweet spot" for thermal insulation.
+                        </p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <h3 class="font-bold text-deep-ocean text-lg mb-2">Outliers</h3>
+                        <p class="text-sm text-gray-700">
+                            Products like <em>WFI-019</em> and <em>WFI-015</em> sit far to the right. Their high density and thermal conductivity make them inefficient for pure insulation, requiring over <strong>50kg</strong> of mass to match the performance of <strong>~1.4kg</strong> of low-density fiber.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-deep-ocean mb-8 text-center">Product Categories & Trade-offs</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <div class="card p-6 border-t-4 border-vibrant-blue flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-gray-800">Low Density</h3>
+                        <span class="text-3xl">☁️</span>
+                    </div>
+                    <div class="mb-4">
+                        <span class="inline-block bg-blue-100 text-vibrant-blue text-xs px-2 py-1 rounded-full font-semibold">35 - 50 kg/m³</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 flex-grow">
+                        Flexible batts and loose-fill insulation. These products prioritize air pockets, resulting in the highest thermal efficiency per kilogram.
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-gray-100">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-500">Mass Efficiency:</span>
+                            <span class="font-bold text-green-600">Excellent</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-500">Structural Use:</span>
+                            <span class="font-bold text-red-500">None</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card p-6 border-t-4 border-accent-orange flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-gray-800">Mid Density</h3>
+                        <span class="text-3xl">🧱</span>
+                    </div>
+                    <div class="mb-4">
+                        <span class="inline-block bg-orange-100 text-orange-600 text-xs px-2 py-1 rounded-full font-semibold">115 - 173 kg/m³</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 flex-grow">
+                        Rigid boards typically used for sheathing or internal wall insulation where some compressive strength and thermal mass are required.
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-gray-100">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-500">Mass Efficiency:</span>
+                            <span class="font-bold text-yellow-600">Moderate</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-500">Structural Use:</span>
+                            <span class="font-bold text-yellow-600">Partial</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card p-6 border-t-4 border-gray-800 flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-gray-800">High Density</h3>
+                        <span class="text-3xl">🏗️</span>
+                    </div>
+                    <div class="mb-4">
+                        <span class="inline-block bg-gray-200 text-gray-700 text-xs px-2 py-1 rounded-full font-semibold">230+ kg/m³</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 flex-grow">
+                        Specialized structural boards, sub-flooring, or acoustic panels. Thermal insulation is secondary to load-bearing or sound-dampening qualities.
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-gray-100">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-500">Mass Efficiency:</span>
+                            <span class="font-bold text-red-500">Poor</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-500">Structural Use:</span>
+                            <span class="font-bold text-green-600">High</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-deep-ocean mb-4 text-center">Material Type Efficiency: Loose Fill vs. Rigid Board</h2>
+            <p class="text-gray-600 mt-2 text-center max-w-2xl mx-auto mb-8">
+                Averages calculated by grouping all products into flexible (Loose Fill/Batt, density $\leq 50$ kg/m³) and rigid (Board, density $> 50$ kg/m³) categories.
+            </p>
+            <div class="card p-6">
+                <div class="chart-container h-[200px] max-h-[250px] md:h-[250px]">
+                    <canvas id="fillVsBoardChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+            
+            <div>
+                <h3 class="text-xl font-bold text-deep-ocean mb-4">Average Mass Required by Low/Mid/High Category</h3>
+                <p class="text-sm text-gray-600 mb-6">
+                    How much material (kg) is needed on average to achieve the same thermal resistance?
+                </p>
+                <div class="card p-4">
+                    <div class="chart-container">
+                        <canvas id="categoryBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-bold text-deep-ocean mb-4">Full Product Ranking by Efficiency</h3>
+                <p class="text-sm text-gray-600 mb-6">
+                    Mass required for all 19 products, ranked from most efficient (top) to least efficient (bottom).
+                </p>
+                <div class="card p-4">
+                    <div class="chart-container h-[70vh] max-h-[800px] md:h-[700px]">
+                        <canvas id="rankingChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="bg-deep-ocean rounded-xl p-8 text-white shadow-xl">
+            <div class="flex flex-col md:flex-row items-center gap-6">
+                <div class="text-4xl">💡</div>
+                <div>
+                    <h2 class="text-2xl font-bold mb-2">Recommendation</h2>
+                    <p class="text-gray-300">
+                        If your primary goal is <strong>environmental efficiency</strong> and minimizing material usage for thermal resistance, prioritize <strong>Loose Fill or Low Density</strong> products like <em>Gutex Holzfaserplattenwerk</em> or <em>Steicozell</em>. Reserve High Density products only for applications where structural integrity is the dominant requirement.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-8 text-gray-500 text-sm">
+        <p>Generated based on Mass Efficiency and Product Category Analysis</p>
+    </footer>
+
+    <script>
+        const products = [
+            { id: 'WFI-001', name: 'Gutex Holzfaserplattenwerk', mass: 1.365, density: 35, type: 'Low' },
+            { id: 'WFI-002', name: 'Steicofloc Group', mass: 1.52, density: 40, type: 'Low' },
+            { id: 'WFI-003', name: 'Pavawall Soprema SAS', mass: 4.485, density: 115, type: 'Mid' },
+            { id: 'WFI-004', name: 'Steico SE dry process', mass: 5.6, density: 140, type: 'Mid' },
+            { id: 'WFI-005', name: 'Steico SE wet process', mass: 10.94, density: 230, type: 'High' },
+            { id: 'WFI-006', name: 'Steico SE flexible wood fibre', mass: 2.0, density: 50, type: 'Low' },
+            { id: 'WFI-007', name: 'Steicozell wood fibre injected', mass: 1.44, density: 40, type: 'Low' },
+            { id: 'WFI-008', name: 'Gutex Holzfaserplattenwerk WIP', mass: 6.012, density: 167, type: 'Mid' },
+            { id: 'WFI-009', name: 'Schneider Best Wood', mass: 6.8, density: 160, type: 'Mid' },
+            { id: 'WFI-010', name: 'Steicotherm (Oct/2024)', mass: 6.08, density: 160, type: 'Mid' },
+            { id: 'WFI-011', name: 'BetonWood Fibertherm', mass: 5.98, density: 157.49, type: 'Mid' },
+            { id: 'WFI-012', name: 'Blue Ridge Fiberboard', mass: 3.22, density: 254, type: 'High' },
+            { id: 'WFI-013', name: 'North American Fiberboard Association', mass: 9.05, density: 239.46, type: 'High' },
+            { id: 'WFI-014', name: 'Gutex Holzfaserplattenwerk', mass: 7.439, density: 173, type: 'Mid' },
+            { id: 'WFI-015', name: 'Knauf Insulation', mass: 52.25, density: 550, type: 'High' },
+            { id: 'WFI-016', name: 'Svenska Termtra AB', mass: 1.634, density: 43, type: 'Low' },
+            { id: 'WFI-017', name: 'Svenska Termtra AB', mass: 1.653, density: 43.5, type: 'Low' },
+            { id: 'WFI-018', name: 'Hunton Fiber AS', mass: 1.9, density: 50, type: 'Low' },
+            { id: 'WFI-019', name: 'Sonae Arauco S.A', mass: 64.988, density: 464.2, type: 'High' }
+        ];
+
+        function wrapLabel(str, maxLen = 16) {
+            if (str.length <= maxLen) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length <= maxLen) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        const commonTooltipOptions = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (!label && item.raw && item.raw.productName) {
+                        label = item.raw.productName;
+                    }
+                    
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        const scatterCtx = document.getElementById('scatterChart').getContext('2d');
+        
+        const scatterData = products.map(p => ({
+            x: p.density,
+            y: p.mass,
+            productName: p.name,
+            category: p.type
+        }));
+
+        new Chart(scatterCtx, {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Wood Fiber Products',
+                    data: scatterData,
+                    backgroundColor: (ctx) => {
+                        const val = ctx.raw;
+                        if (!val) return '#999';
+                        if (val.category === 'Low') return '#0284c7';
+                        if (val.category === 'Mid') return '#f59e0b';
+                        return '#0f172a';
+                    },
+                    pointRadius: 6,
+                    pointHoverRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.raw.productName;
+                            },
+                            afterLabel: function(context) {
+                                return `Density: ${context.raw.x} kg/m³ | Mass to FU: ${context.raw.y} kg`;
+                            },
+                            title: commonTooltipOptions.callbacks.title
+                        }
+                    },
+                    legend: { display: false },
+                    title: {
+                        display: true,
+                        text: 'Mass Required (kg) vs. Product Density (kg/m³)',
+                        font: { size: 16 }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Density (kg/m³)' },
+                        type: 'linear',
+                        position: 'bottom'
+                    },
+                    y: {
+                        title: { display: true, text: 'Mass to Achieve FU (kg)' }
+                    }
+                }
+            }
+        });
+
+        const categories = ['Low', 'Mid', 'High'];
+        const avgMass = categories.map(cat => {
+            const filtered = products.filter(p => p.type === cat);
+            const sum = filtered.reduce((acc, curr) => acc + curr.mass, 0);
+            return (sum / filtered.length).toFixed(2);
+        });
+
+        const catBarCtx = document.getElementById('categoryBarChart').getContext('2d');
+        new Chart(catBarCtx, {
+            type: 'bar',
+            data: {
+                labels: categories.map(c => `${c} Density`),
+                datasets: [{
+                    label: 'Avg Mass (kg)',
+                    data: avgMass,
+                    backgroundColor: ['#0284c7', '#f59e0b', '#0f172a'],
+                    borderColor: ['#0284c7', '#f59e0b', '#0f172a'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltipOptions
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Average Mass (kg)' }
+                    }
+                }
+            }
+        });
+        
+        // New Chart: Loose Fill vs Board Comparison
+        const fillVsBoardData = products.map(p => ({
+            ...p,
+            materialType: p.density <= 50 ? 'Loose Fill/Batt' : 'Rigid Board'
+        }));
+
+        const materialTypes = ['Loose Fill/Batt', 'Rigid Board'];
+        const avgMaterialMass = materialTypes.map(type => {
+            const filtered = fillVsBoardData.filter(p => p.materialType === type);
+            const sum = filtered.reduce((acc, curr) => acc + curr.mass, 0);
+            return (sum / filtered.length).toFixed(2);
+        });
+        
+        const fillVsBoardCtx = document.getElementById('fillVsBoardChart').getContext('2d');
+        new Chart(fillVsBoardCtx, {
+            type: 'bar',
+            indexAxis: 'y',
+            data: {
+                labels: materialTypes.map(c => wrapLabel(c)),
+                datasets: [{
+                    label: 'Average Mass to FU (kg)',
+                    data: avgMaterialMass,
+                    backgroundColor: ['#0284c7', '#0f172a'],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltipOptions,
+                    title: {
+                        display: true,
+                        text: 'Average Mass Required: Loose Fill/Batt vs. Rigid Board',
+                        font: { size: 16 }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Average Mass Required (kg)' }
+                    }
+                }
+            }
+        });
+
+        // Modified Ranking Chart: All Products
+        const sortedProducts = [...products].sort((a, b) => a.mass - b.mass);
+        const rankLabels = sortedProducts.map(p => wrapLabel(`${p.name} (${p.type})`));
+        const rankData = sortedProducts.map(p => p.mass);
+
+        const rankCtx = document.getElementById('rankingChart').getContext('2d');
+        new Chart(rankCtx, {
+            type: 'bar',
+            indexAxis: 'y',
+            data: {
+                labels: rankLabels,
+                datasets: [{
+                    label: 'Mass to FU (kg)',
+                    data: rankData,
+                    backgroundColor: sortedProducts.map(p => p.type === 'Low' ? '#0284c7' : (p.type === 'Mid' ? '#f59e0b' : '#0f172a')),
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltipOptions,
+                    title: {
+                        display: true,
+                        text: 'All Products: Mass Required (kg) for Functional Unit',
+                        font: { size: 16 }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Mass Required (kg) - Lower is Better' }
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
